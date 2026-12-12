@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Event Loop Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">JS</div>
+      <h1>Event Loop Visualizer</h1>
+      <div class="toolbar">
+        <select id="exampleSelect"></select>
+        <button class="btn-run" id="runBtn">RUN &#9654;</button>
+        <button class="btn-edit" id="editBtn" style="display: none">
+          EDIT
+        </button>
+        <button class="btn-restart" id="restartBtn" style="display: none">
+          RESTART
+        </button>
+        <button class="btn-share" id="customToggleBtn">
+          PASTE MY OWN CODE
+        </button>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="code-panel">
+        <div class="code-header" id="codeHeader">read only preview</div>
+        <pre class="code" id="codeView"></pre>
+        <div id="customWrap" style="display: none; padding: 14px 18px 18px">
+          <textarea
+            id="customCode"
+            spellcheck="false"
+            style="
+              width: 100%;
+              min-height: 340px;
+              font-family: var(--font-mono);
+              font-size: 14.5px;
+              line-height: 1.6;
+              border: 1px solid #00000022;
+              border-radius: 8px;
+              padding: 14px;
+              resize: vertical;
+              background: #fff;
+            "
+          >
+console.log('Start');
+
+setTimeout(() => console.log('Timeout'), 0);
+
+Promise.resolve().then(() => console.log('Promise'));
+
+console.log('End');</textarea
+          >
+          <div style="margin-top: 10px; display: flex; gap: 10px">
+            <button class="btn-run" id="runCustomBtn">
+              RUN MY CODE &#9654;
+            </button>
+            <span style="align-self: center; font-size: 12px; color: #00000066"
+              >Runs for real in your browser &mdash; setTimeout, Promises and
+              console.log are traced live.</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel">
+          <span class="about">ABOUT</span>
+          <h2>Web APIs</h2>
+          <div class="queue-row" id="webApiQueue">
+            <span class="empty-hint">empty</span>
+          </div>
+        </div>
+        <div class="panel">
+          <span class="about">ABOUT</span>
+          <h2>Task Queue</h2>
+          <div class="queue-row" id="taskQueue">
+            <span class="empty-hint">empty</span>
+          </div>
+        </div>
+        <div class="panel">
+          <span class="about">ABOUT</span>
+          <h2>Microtask Queue</h2>
+          <div class="queue-row" id="microQueue">
+            <span class="empty-hint">empty</span>
+          </div>
+        </div>
+        <div class="panel">
+          <span class="about">ABOUT</span>
+          <h2>Call Stack</h2>
+          <div class="stack-wrap" id="callStack"></div>
+        </div>
+        <div class="panel span2">
+          <span class="about">ABOUT</span>
+          <h2>Event Loop</h2>
+          <ul class="eventloop-list" id="eventLoopList">
+            <li data-phase="1">
+              <span class="step-num">1</span
+              ><span class="lbl">Evaluate Script</span>
+            </li>
+            <li data-phase="2">
+              <span class="step-num">2</span><span class="lbl">Run a Task</span>
+            </li>
+            <li data-phase="3">
+              <span class="step-num">3</span
+              ><span class="lbl">Run all Microtasks</span>
+            </li>
+            <li data-phase="4">
+              <span class="step-num">4</span><span class="lbl">Rerender</span>
+            </li>
+          </ul>
+          <div class="desc" id="phaseDesc"></div>
+        </div>
+        <div
+          class="panel wide"
+          style="background: transparent; box-shadow: none; padding: 0"
+        >
+          <div class="console-panel">
+            <div class="title">Console</div>
+            <div id="consoleOut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <div class="step-controls" id="stepControls" style="display: none">
+      <button class="btn-step" id="stepBtn">&#9654; STEP</button>
+      <button class="btn-ff" id="ffBtn" title="run to end">&#9193;</button>
+    </div>
+
+    <footer>
+      Event Loop Visualizer &mdash; inspired by
+      <a href="#" onclick="return false;">JS Visualizer 9000</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
